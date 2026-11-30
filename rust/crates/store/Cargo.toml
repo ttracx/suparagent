@@ -1,0 +1,12 @@
+[package]
+name = "suparagent-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+suparagent-core = { path = "../core" }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+parking_lot = "0.12"

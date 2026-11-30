@@ -1,0 +1,19 @@
+[package]
+name = "suparagent-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "suparagent"
+path = "src/main.rs"
+
+[dependencies]
+suparagent-api = { path = "../api" }
+suparagent-core = { path = "../core" }
+suparagent-store = { path = "../store" }
+tokio = { workspace = true }
+anyhow = "1"
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true, features = ["env-filter"] }
+clap = { version = "4", features = ["derive"] }

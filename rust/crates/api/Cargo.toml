@@ -1,0 +1,16 @@
+[package]
+name = "suparagent-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+suparagent-core = { path = "../core" }
+suparagent-store = { path = "../store" }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+axum = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
