@@ -1,0 +1,43 @@
+<svg width="600" height="400" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .root { color: #1A1A1A; }
+    .primary { color: #0066FF; }
+    .secondary { color: #66CCFF; }
+    .accent { color: #00A3E0; }
+    .bg { background: #F0F4F8; }
+    .card { background: white; border-radius: 8px; padding: 16px; margin: 8px 0; }
+    .endpoint { font-family: "DM Sans", system-ui, sans-serif; }
+  </style>
+  <rect width="600" height="400" fill="#F0F4F8"/>
+  <text x="30" y="40" class="root primary" font-size="24" font-family="DM Sans">Suparagent</text>
+  <text x="30" y="80" class="root" font-size="16">THOX.ai — Rust Backend</text>
+  
+  <g transform="translate(30, 120)">
+    <line x1="0" y1="0" x2="540" y2="0" stroke="#E0E0E0" stroke-width="1"/>
+    <text x="0" y="-4" class="endpoint secondary" font-size="12">API Endpoints</text>
+  </g>
+  
+  <g transform="translate(30, 140)">
+    <text class="endpoint primary" font-size="14">GET /healthz</text>
+    <text class="endpoint" font-size="12" x="0" y="16">health check</text>
+  </g>
+  <g transform="translate(30, 160)">
+    <text class="endpoint primary" font-size="14">POST /agents</text>
+    <text class="endpoint" font-size="12" x="0" y="16">create agent</text>
+  </g>
+  <g transform="translate(30, 180)">
+    <text class="endpoint primary" font-size="14">GET /agents</text>
+    <text class="endpoint" font-size="12" x="0" y="16">list agents</text>
+  </g>
+  <g transform="translate(30, 200)">
+    <text class="endpoint primary" font-size="14">POST /threads/{id}/turns</text>
+    <text class="endpoint" font-size="12" x="0" y="16">add turn</text>
+  </g>
+  <g transform="translate(30, 220)">
+    <text class="endpoint primary" font-size="14">POST /approvals/{id}/resolve</text>
+    <text class="endpoint" font-size="12" x="0" y="16">resolve approval</text>
+  </g>
+  
+  <rect x="30" y="260" width="540" height=" " fill="white" rx="4" stroke="#CCCCCC"/>
+  <text x="50" y="285" class="root" font-size="12">See /api/examples/thox_demo.json for full request/response examples</text>
+</svg>

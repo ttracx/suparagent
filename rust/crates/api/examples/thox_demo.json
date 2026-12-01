@@ -1,0 +1,46 @@
+{
+  "title": "Suparagent — THOX branded demo",
+  "description": "A Rust-rewrite of the Suparagent backend, branded for THOX.ai",
+  "brand": {
+    "colors": {
+      "primary": "#0066FF",
+      "secondary": "#66CCFF", 
+      "accent": "#00A3E0",
+      "background": "#F0F4F8",
+      "on-background": "#1A1A1A"
+    },
+    "typography": {
+      "font_family": "\"Inter\", system-ui, -apple-system, sans-serif",
+      "heading_font_family": "\"DM Sans\", system-ui, -apple-system, sans-serif"
+    },
+    "spacing": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px"
+    }
+  },
+  "api_endpoints": {
+    "health": "/healthz",
+    "create_agent": "POST /agents",
+    "list_agents": "GET /agents",
+    "create_thread": "POST /agents/{id}/threads",
+    "add_turn": "POST /threads/{id}/turns",
+    "create_approval": "POST /agents/{id}/approvals",
+    "resolve_approval": "POST /approvals/{id}/resolve",
+    "create_routine": "POST /agents/{id}/routines",
+    "list_routines": "GET /routines",
+    "toggle_routine": "POST /routines/{id}",
+    "add_memory": "POST /memory",
+    "list_memory": "GET /memory",
+    "create_task": "POST /tasks",
+    "list_tasks": "GET /tasks",
+    "set_task_status": "POST /tasks/{id}"
+  },
+  "example_requests": {
+    "health": "curl http://127.0.0.1:8080/healthz",
+    "create_agent": "curl -X POST http://127.0.0.1:8080/agents \\\n  -H 'Content-Type: application/json' \\\n  -H 'x-owner-id: demo-user' \\\n  -d '{\"name\":\"Lead\",\"workspace\":\"/ws\"}'",
+    "list_agents": "curl http://127.0.0.1:8080/agents -H 'x-owner-id: demo-user'"
+  }
+}
