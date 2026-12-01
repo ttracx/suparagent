@@ -232,3 +232,45 @@ mod tests {
         assert_eq!(s.memories_for("owner-1", None).len(), 0);
     }
 }
+
+/// Backend-agnostic store interface. Implemented by the in-memory store and
+/// by the SQLite-backed store.
+pub trait StoreOps: Send + Sync {
+    fn create_agent(&self, agent: Agent) -> Result<Agent, DomainError>;
+    fn get_agent(&self, id: Id) -> Result<Agent, DomainError>;
+    fn list_agents(&self, owner_id: &str) -> Vec<Agent>;
+    fn archive_agent(&self, id: Id) -> Result<Agent, DomainError>;
+    fn create_thread(&self, thread: Thread) -> Result<Thread, DomainError>;
+    fn add_turn(&self, thread_id: Id, role: TurnRole, content: impl Into<String>) -> Result<Turn, DomainError>;
+    fn turns(&self, thread_id: Id) -> Vec<Turn>;
+    fn create_approval(&self, approval: Approval) -> Result<Approval, DomainError>;
+    fn resolve_approval(&self, id: Id, status: ApprovalStatus) -> Result<Approval, DomainError>;
+    fn create_routine(&self, routine: Routine) -> Result<Routine, DomainError>;
+    fn set_routine_status(&self, id: Id, status: RoutineStatus) -> Result<Routine, DomainError>;
+    fn list_routines(&self, owner_id: &str) -> Vec<Routine>;
+    fn add_memory(&self, entry: MemoryEntry) -> Result<MemoryEntry, DomainError>;
+    fn memories_for(&self, owner_id: &str, agent_id: Option<Id>) -> Vec<MemoryEntry>;
+    fn create_task(&self, task: Task) -> Result<Task, DomainError>;
+    fn set_task_status(&self, id: Id, status: TaskStatus) -> Result<Task, DomainError>;
+    fn list_tasks(&self, owner_id: &str) -> Vec<Task>;
+}
+
+impl StoreOps for Store {
+    fn create_agent(&self, a: Agent) -> Result<Agent, DomainError> { self.create_agent(a) }
+    fn get_agent(&self, id: Id) -> Result<Agent, DomainError> { self.get_agent(id) }
+    fn list_agents(&self, owner_id: &str) -> Vec<Agent> { self.list_agents(owner_id) }
+    fn archive_agent(&self, id: Id) -> Result<Agent, DomainError> { self.archive_agent(id) }
+    fn create_thread(&self, thread: Thread) -> Result<Thread, DomainError> { self.create_thread(thread) }
+    fn add_turn(&self, thread_id: Id, role: TurnRole, content: impl Into<String>) -> Result<Turn, DomainError> { self.add_turn(thread_id, role, content) }
+    fn turns(&self, thread_id: Id) -> Vec<Turn> { self.turns(thread_id) }
+    fn create_approval(&self, approval: Approval) -> Result<Approval, DomainError> { self.create_approval(approval) }
+    fn resolve_approval(&self, id: Id, status: ApprovalStatus) -> Result<Approval, DomainError> { self.resolve_approval(id, status) }
+    fn create_routine(&self, routine: Routine) -> Result<Routine, DomainError> { self.create_routine(routine) }
+    fn set_routine_status(&self, id: Id, status: RoutineStatus) -> Result<Routine, DomainError> { self.set_routine_status(id, status) }
+    fn list_routines(&self, owner_id: &str) -> Vec<Routine> { self.list_routines(owner_id) }
+    fn add_memory(&self, entry: MemoryEntry) -> Result<MemoryEntry, DomainError> { self.add_memory(entry) }
+    fn memories_for(&self, owner_id: &str, agent_id: Option<Id>) -> Vec<MemoryEntry> { self.memories_for(owner_id, agent_id) }
+    fn create_task(&self, task: Task) -> Result<Task, DomainError> { self.create_task(task) }
+    fn set_task_status(&self, id: Id, status: TaskStatus) -> Result<Task, DomainError> { self.set_task_status(id, status) }
+    fn list_tasks(&self, owner_id: &str) -> Vec<Task> { self.list_tasks(owner_id) }
+}
